@@ -1,4 +1,5 @@
 package com.javanauta.usuario.business.converter;
+
 import com.javanauta.usuario.business.dto.EnderecoDTO;
 import com.javanauta.usuario.business.dto.TelefoneDTO;
 import com.javanauta.usuario.business.dto.UsuarioDTO;
@@ -10,10 +11,10 @@ import lombok.Builder;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+
 @AllArgsConstructor
 @Component
 @Builder
-
 public class UsuarioConverter {
 
     // ========== DTO -> ENTIDADE ==========
@@ -89,6 +90,19 @@ public class UsuarioConverter {
         return TelefoneDTO.builder()
                 .numero(telefone.getNumero())
                 .ddd(telefone.getDdd())
+                .build();
+    }
+
+    // ========== ATUALIZAÇÃO ==========
+
+    public Usuario updateUsuario(UsuarioDTO usuario, Usuario entity) {
+        return Usuario.builder()
+                .id(entity.getId())
+                .nome(usuario.getNome() != null ? usuario.getNome() : entity.getNome())
+                .email(usuario.getEmail() != null ? usuario.getEmail() : entity.getEmail())
+                .senha(usuario.getSenha() != null ? usuario.getSenha() : entity.getSenha())
+                .enderecos(entity.getEnderecos())
+                .telefones(entity.getTelefones())
                 .build();
     }
 }
