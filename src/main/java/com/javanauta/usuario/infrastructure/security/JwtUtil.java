@@ -38,7 +38,7 @@ public class JwtUtil {
     }
 
     // Extrai o nome de usuário do token JWT
-    public String extractUsername(String token) {
+    public String extrairEmailToken(String token) {
         return extractClaims(token).getSubject();
     }
 
@@ -49,7 +49,7 @@ public class JwtUtil {
 
     // Valida o token JWT verificando o usuário e a expiração
     public boolean validateToken(String token, String username) {
-        final String extractedUsername = extractUsername(token);
+        final String extractedUsername = extrairEmailToken(token);
         return extractedUsername.equals(username) && !isTokenExpired(token);
     }
 }

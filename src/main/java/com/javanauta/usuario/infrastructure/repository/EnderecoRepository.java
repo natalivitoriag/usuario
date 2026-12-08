@@ -1,9 +1,10 @@
 package com.javanauta.usuario.infrastructure.repository;
 
-import com.javanauta.usuario.infrastructure.entity.Usuario;
+import com.javanauta.usuario.infrastructure.entity.Endereco;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface EnderecoRepository extends JpaRepository<Usuario,Long> {
+public interface EnderecoRepository extends JpaRepository<Endereco, Long> {
 }
+
